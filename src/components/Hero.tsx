@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import portrait from "../assets/portrait-cutout.png";
+import { smoothScrollToHash } from "../lib/smoothScroll";
 import { Button } from "./Button";
 
 export function Hero() {
@@ -40,10 +41,18 @@ export function Hero() {
             warm welcome from John introducing himself and his books.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
-            <Button href="#books" variant="primary">
+            <Button
+              href="#books"
+              variant="primary"
+              onClick={(event) => smoothScrollToHash(event, "#books")}
+            >
               Explore the Books
             </Button>
-            <Button href="#about" variant="secondary">
+            <Button
+              href="#about"
+              variant="secondary"
+              onClick={(event) => smoothScrollToHash(event, "#about")}
+            >
               About John
             </Button>
           </div>

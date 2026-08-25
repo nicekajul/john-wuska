@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import type { MouseEvent } from "react";
 import { navItems, siteConfig } from "../data/site";
 import { useActiveSection } from "../hooks/useActiveSection";
+import { smoothScrollToHash } from "../lib/smoothScroll";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -15,11 +17,19 @@ export function Header() {
     return () => window.removeEventListener("resize", closeOnResize);
   }, []);
 
+  // Closing the mobile dropdown reflows the page; if that happens after the
+  // native hash jump starts, it cuts the smooth-scroll animation short. So
+  // we close it first, then drive the scroll ourselves.
+  function handleNavClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    smoothScrollToHash(event, href, () => setMenuOpen(false));
+  }
+
   return (
     <header className="sticky top-0 z-50 bg-cream/95 backdrop-blur supports-[backdrop-filter]:bg-cream/80 shadow-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <a
           href="#home"
+          onClick={(event) => handleNavClick(event, "#home")}
           className="flex flex-col items-center text-center font-sans leading-tight text-navy"
           aria-label={`${siteConfig.authorName} — home`}
         >
@@ -39,6 +49,7 @@ export function Header() {
                 <li key={item.href}>
                   <a
                     href={item.href}
+                    onClick={(event) => handleNavClick(event, item.href)}
                     aria-current={isActive ? "page" : undefined}
                     className={`inline-block border-b-2 pb-1 text-sm font-medium tracking-wide transition-colors ${
                       isActive
@@ -83,7 +94,11 @@ export function Header() {
       </div>
 
       {menuOpen && (
-        <nav id="mobile-nav" aria-label="Primary" className="border-t border-navy/10 md:hidden">
+        <nav
+          id="mobile-nav"
+          aria-label="Primary"
+          className="absolute inset-x-0 top-full border-t border-navy/10 bg-cream shadow-md md:hidden"
+        >
           <ul className="flex flex-col px-4 py-2 sm:px-6">
             {navItems.map((item) => {
               const isActive = activeId === item.href.slice(1);
@@ -92,7 +107,7 @@ export function Header() {
                   <a
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={(event) => handleNavClick(event, item.href)}
                     className={`flex min-h-11 items-center border-l-2 pl-3 text-base font-medium ${
                       isActive
                         ? "border-gold text-navy"

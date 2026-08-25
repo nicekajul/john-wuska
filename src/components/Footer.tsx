@@ -1,4 +1,5 @@
 import { navItems, siteConfig, socialLinks } from "../data/site";
+import { smoothScrollToHash } from "../lib/smoothScroll";
 import { SocialIcon } from "./SocialIcon";
 
 export function Footer() {
@@ -9,6 +10,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 text-center sm:px-6 lg:px-8">
         <a
           href="#home"
+          onClick={(event) => smoothScrollToHash(event, "#home")}
           className="flex flex-col items-center font-sans leading-tight text-cream"
           aria-label={`${siteConfig.authorName} — back to home`}
         >
@@ -26,6 +28,7 @@ export function Footer() {
               <li key={item.href}>
                 <a
                   href={item.href}
+                  onClick={(event) => smoothScrollToHash(event, item.href)}
                   className="text-sm text-cream/70 transition-colors hover:text-gold"
                 >
                   {item.label}
@@ -53,6 +56,7 @@ export function Footer() {
 
         <a
           href="#home"
+          onClick={(event) => smoothScrollToHash(event, "#home")}
           className="text-xs font-medium uppercase tracking-wide text-cream/50 transition-colors hover:text-gold"
         >
           Back to top ↑

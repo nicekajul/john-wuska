@@ -16,15 +16,15 @@ export function BookCard({ book, onLearnMore }: BookCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="flex gap-5 rounded-xl bg-white/60 p-5 shadow-sm ring-1 ring-navy/5 sm:p-6"
+      className="flex gap-7 rounded-xl bg-white/60 p-7 shadow-sm ring-1 ring-navy/5 sm:gap-8 sm:p-8"
     >
       <img
         src={book.cover}
         alt={book.coverAlt}
         loading="lazy"
-        width={160}
-        height={240}
-        className="h-40 w-28 shrink-0 rounded-md object-cover shadow-md sm:h-48 sm:w-32"
+        width={192}
+        height={288}
+        className="h-52 w-36 shrink-0 rounded-md object-cover shadow-md sm:h-72 sm:w-48"
       />
 
       <div className="flex flex-col">
